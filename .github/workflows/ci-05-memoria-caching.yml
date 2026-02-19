@@ -1,0 +1,28 @@
+# =============================================================
+# Supuesto CI nº5: Memoria Inteligente (Caching)
+# Guarda en cache las dependencias de Maven para no
+# descargarlas en cada ejecucion. Si pom.xml no cambia,
+# no se descarga nada de internet.
+# =============================================================
+name: "CI #5 - Memoria Inteligente (Caching)"
+
+on:
+  push:
+
+jobs:
+  compilar-y-testear:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar codigo fuente
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 21 con cache de Maven
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '21'
+          cache: 'maven'
+
+      - name: Compilar y ejecutar tests
+        run: mvn -B clean test

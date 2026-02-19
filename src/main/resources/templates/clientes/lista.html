@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{layout :: head('Clientes - Aura Reviews')}"></head>
+<body>
+<nav th:replace="~{layout :: navbar}"></nav>
+
+<main class="container my-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1><i class="bi bi-people me-2"></i>Listado de Clientes</h1>
+        <a th:href="@{/clientes/nuevo}" class="btn btn-success">
+            <i class="bi bi-plus-circle me-1"></i>Nuevo Cliente
+        </a>
+    </div>
+
+    <!-- Mensajes de alerta -->
+    <div th:if="${mensaje}" th:class="'alert alert-' + ${tipoMensaje} + ' alert-dismissible fade show'" role="alert">
+        <span th:text="${mensaje}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <!-- Tabla de clientes -->
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Edad</th>
+                            <th>Genero</th>
+                            <th>Intolerancia</th>
+                            <th>Detalle</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="cliente : ${clientes}">
+                            <td th:text="${cliente.id}"></td>
+                            <td th:text="${cliente.nombre}"></td>
+                            <td th:text="${cliente.edad}"></td>
+                            <td th:text="${cliente.genero}"></td>
+                            <td>
+                                <span th:if="${cliente.intolerancia}" class="badge bg-warning text-dark">
+                                    <i class="bi bi-exclamation-triangle"></i> Si
+                                </span>
+                                <span th:unless="${cliente.intolerancia}" class="badge bg-success">
+                                    No
+                                </span>
+                            </td>
+                            <td th:text="${cliente.detalleIntolerancia ?: '-'}"></td>
+                            <td>
+                                <a th:href="@{/clientes/editar/{id}(id=${cliente.id})}"
+                                   class="btn btn-primary btn-action" title="Editar">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a th:href="@{/clientes/eliminar/{id}(id=${cliente.id})}"
+                                   class="btn btn-danger btn-action" title="Eliminar"
+                                   onclick="return confirm('¿Esta seguro de eliminar este cliente?')">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(clientes)}">
+                            <td colspan="7" class="text-center text-muted py-4">
+                                <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                                No hay clientes registrados
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{layout :: footer}"></footer>
+<div th:replace="~{layout :: scripts}"></div>
+</body>
+</html>

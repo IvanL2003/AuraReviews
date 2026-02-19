@@ -1,0 +1,31 @@
+# =============================================================
+# Supuesto CI nº7: El Camaleon Multiplataforma
+# Ejecuta los tests simultaneamente en Ubuntu, Windows y macOS
+# usando una matriz de ejecucion (strategy: matrix).
+# =============================================================
+name: "CI #7 - Camaleon Multiplataforma"
+
+on:
+  push:
+
+jobs:
+  compilar-y-testear:
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+
+    steps:
+      - name: Descargar codigo fuente
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '21'
+          cache: 'maven'
+
+      - name: Compilar y ejecutar tests
+        run: mvn -B clean test

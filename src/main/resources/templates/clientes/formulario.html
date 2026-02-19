@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{layout :: head('Formulario Cliente - Aura Reviews')}"></head>
+<body>
+<nav th:replace="~{layout :: navbar}"></nav>
+
+<main class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-person-plus me-2" th:if="${cliente.id == null}"></i>
+                        <i class="bi bi-pencil-square me-2" th:if="${cliente.id != null}"></i>
+                        <span th:text="${cliente.id == null} ? 'Nuevo Cliente' : 'Editar Cliente'"></span>
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <form th:action="@{/clientes/guardar}" th:object="${cliente}" method="post">
+                        <input type="hidden" th:field="*{id}">
+
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label">Nombre <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="nombre" th:field="*{nombre}"
+                                   placeholder="Ingrese el nombre" required>
+                            <div th:if="${#fields.hasErrors('nombre')}" class="text-danger small"
+                                 th:errors="*{nombre}"></div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="edad" class="form-label">Edad <span class="text-danger">*</span></label>
+                                <input type="number" class="form-control" id="edad" th:field="*{edad}"
+                                       min="0" max="150" required>
+                                <div th:if="${#fields.hasErrors('edad')}" class="text-danger small"
+                                     th:errors="*{edad}"></div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="genero" class="form-label">Genero <span class="text-danger">*</span></label>
+                                <select class="form-select" id="genero" th:field="*{genero}" required>
+                                    <option value="">Seleccione...</option>
+                                    <option value="Masculino">Masculino</option>
+                                    <option value="Femenino">Femenino</option>
+                                    <option value="Otro">Otro</option>
+                                </select>
+                                <div th:if="${#fields.hasErrors('genero')}" class="text-danger small"
+                                     th:errors="*{genero}"></div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" id="intolerancia"
+                                       th:field="*{intolerancia}" onchange="toggleDetalleIntolerancia()">
+                                <label class="form-check-label" for="intolerancia">
+                                    Tiene intolerancia alimentaria
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="mb-3" id="detalleIntoleraciaDiv">
+                            <label for="detalleIntolerancia" class="form-label">Detalle de Intolerancia</label>
+                            <textarea class="form-control" id="detalleIntolerancia" th:field="*{detalleIntolerancia}"
+                                      rows="2" placeholder="Describa las intolerancias alimentarias"></textarea>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-save me-1"></i>Guardar
+                            </button>
+                            <a th:href="@{/clientes}" class="btn btn-secondary">
+                                <i class="bi bi-x-circle me-1"></i>Cancelar
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{layout :: footer}"></footer>
+<div th:replace="~{layout :: scripts}"></div>
+
+<script>
+    function toggleDetalleIntolerancia() {
+        const checkbox = document.getElementById('intolerancia');
+        const detalleDiv = document.getElementById('detalleIntoleraciaDiv');
+        detalleDiv.style.display = checkbox.checked ? 'block' : 'none';
+    }
+
+    // Ejecutar al cargar la pagina
+    document.addEventListener('DOMContentLoaded', toggleDetalleIntolerancia);
+</script>
+</body>
+</html>

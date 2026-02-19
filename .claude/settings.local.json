@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn clean test:*)",
+      "Bash(./mvnw.cmd clean test:*)",
+      "Bash(cmd /c \"mvnw.cmd clean test\")",
+      "Bash(./mvnw.cmd dependency:resolve -q)",
+      "Bash(jar tf:*)",
+      "Bash(# Check the webmvc-test module jar for AutoConfigureMockMvc find /c/Users/ivanl/.m2/repository/org/springframework/boot/ -path \"\"*/4.0.0/*.jar\"\" ! -name \"\"*sources*\"\" ! -name \"\"*javadoc*\"\" -exec sh -c ''jar tf \"\"$1\"\" 2>/dev/null | grep -l \"\"AutoConfigureMockMvc\"\" && echo \"\"Found in: $1\"\"'' _ {} \\\\;)",
+      "Bash(while read f)",
+      "Bash(do if jar tf \"$f\")",
+      "Bash(then)",
+      "Bash(echo:*)",
+      "Bash(fi)",
+      "Bash(done)",
+      "Bash(then echo \"FOUND in: $f\" jar tf \"$f\")",
+      "Bash(# Search in jpa-test jar jar tf /c/Users/ivanl/.m2/repository/org/springframework/boot/spring-boot-jpa-test/4.0.0/spring-boot-jpa-test-4.0.0.jar)",
+      "Bash(./mvnw.cmd dependency:tree:*)",
+      "Bash(xargs jar tf:*)",
+      "Bash(netstat:*)",
+      "Bash(cmd.exe /c \"netstat -ano | findstr :8080\")"
+    ]
+  }
+}

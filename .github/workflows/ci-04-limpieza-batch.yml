@@ -1,0 +1,26 @@
+# =============================================================
+# Supuesto CI nº4: Limpieza y Silencio (Modo Batch)
+# Ejecuta mvn clean test en modo batch (-B) para evitar
+# barras de progreso innecesarias en el log.
+# =============================================================
+name: "CI #4 - Limpieza y Silencio (Batch)"
+
+on:
+  push:
+
+jobs:
+  compilar-y-testear:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar codigo fuente
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '21'
+
+      - name: Limpiar y ejecutar tests (modo batch)
+        run: mvn -B clean test

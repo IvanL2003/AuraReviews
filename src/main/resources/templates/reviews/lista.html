@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{layout :: head('Reviews - Aura Reviews')}"></head>
+<body>
+<nav th:replace="~{layout :: navbar}"></nav>
+
+<main class="container my-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1><i class="bi bi-chat-quote me-2"></i>Listado de Reviews</h1>
+        <a th:href="@{/reviews/nuevo}" class="btn btn-success">
+            <i class="bi bi-plus-circle me-1"></i>Nueva Review
+        </a>
+    </div>
+
+    <!-- Mensajes de alerta -->
+    <div th:if="${mensaje}" th:class="'alert alert-' + ${tipoMensaje} + ' alert-dismissible fade show'" role="alert">
+        <span th:text="${mensaje}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <!-- Tabla de reviews -->
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Cliente</th>
+                            <th>Valoracion</th>
+                            <th>Descripcion</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="review : ${reviews}">
+                            <td th:text="${review.id}"></td>
+                            <td th:text="${review.cliente.nombre}"></td>
+                            <td>
+                                <span class="star-rating">
+                                    <th:block th:each="i : ${#numbers.sequence(1, 5)}">
+                                        <i th:if="${i <= review.valoracion}" class="bi bi-star-fill"></i>
+                                        <i th:if="${i > review.valoracion}" class="bi bi-star text-muted"></i>
+                                    </th:block>
+                                </span>
+                                <span class="ms-2 badge bg-secondary" th:text="${review.valoracion} + '/5'"></span>
+                            </td>
+                            <td>
+                                <span th:text="${#strings.abbreviate(review.descripcion, 50)}"></span>
+                            </td>
+                            <td>
+                                <a th:href="@{/reviews/editar/{id}(id=${review.id})}"
+                                   class="btn btn-primary btn-action" title="Editar">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a th:href="@{/reviews/eliminar/{id}(id=${review.id})}"
+                                   class="btn btn-danger btn-action" title="Eliminar"
+                                   onclick="return confirm('¿Esta seguro de eliminar esta review?')">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(reviews)}">
+                            <td colspan="5" class="text-center text-muted py-4">
+                                <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                                No hay reviews registradas
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{layout :: footer}"></footer>
+<div th:replace="~{layout :: scripts}"></div>
+</body>
+</html>
